@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { LayoutDashboard, Users, ClipboardCheck, Wallet, GraduationCap, MessageSquare, Settings, Search, Bell, Plus, ArrowUpRight, ArrowDownRight, MoreHorizontal, CalendarDays, ChevronDown, Menu, X, Download, Filter, CheckCircle2, Clock3, CircleAlert, BookOpen, Sparkles } from 'lucide-react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { LayoutDashboard, Users, ClipboardCheck, Wallet, GraduationCap, MessageSquare, Settings, Search, Bell, Plus, ArrowUpRight, ArrowDownRight, MoreHorizontal, CalendarDays, ChevronDown, Menu, X, Download, Filter, CheckCircle2, CircleAlert, BookOpen, Sparkles } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis } from 'recharts'
 import { attendance, feeBars, students, type Student } from './lib/data'
 
@@ -72,7 +72,7 @@ function App() {
     {showAdd && <div className="modal-backdrop" onClick={() => setShowAdd(false)}><div className="modal" onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setShowAdd(false)}><X size={18}/></button><div className="modal-symbol"><Plus size={20}/></div><h2>{page === 'Students' ? 'Add a student' : 'Quick actions'}</h2><p>{page === 'Students' ? 'Add a student to the demo workspace. This browser stores demo records locally.' : 'Choose a workspace to continue.'}</p>{page === 'Students' ? <><label>Student full name</label><input placeholder="e.g. Ali Ahmed" value={newStudent.name} onChange={e=>setNewStudent(v=>({...v,name:e.target.value}))}/><label>Class / batch</label><select value={newStudent.group} onChange={e=>setNewStudent(v=>({...v,group:e.target.value}))}><option>Grade 6 · A</option><option>Grade 7 · A</option><option>Grade 8 · A</option><option>Grade 8 · B</option><option>Grade 9 · B</option><option>Grade 10 · A</option><option>Tuition Batch · Evening</option></select><label>Parent / guardian name</label><input placeholder="Guardian full name" value={newStudent.guardian} onChange={e=>setNewStudent(v=>({...v,guardian:e.target.value}))}/><label>Contact number (optional)</label><input placeholder="03XX XXXXXXX" value={newStudent.phone} onChange={e=>setNewStudent(v=>({...v,phone:e.target.value}))}/><button className="btn btn-primary full" onClick={addStudent}>Save student</button></> : <div className="quick-links">{nav.slice(1).map(n=><button key={n.label} onClick={()=>{setShowAdd(false);selectPage(n.label)}}>{n.label}<ArrowUpRight size={15}/></button>)}</div>}</div></div>}
   </div>
 }
-function Stat({label,value,change,up,note,icon,tone}:{label:string;value:string;change:string;up:boolean;note:string;icon:React.ReactNode;tone:string}) {
+function Stat({label,value,change,up,note,icon,tone}:{label:string;value:string;change:string;up:boolean;note:string;icon:ReactNode;tone:string}) {
  return <div className="panel stat-card"><div className="stat-top"><span>{label}</span><div className={`stat-icon ${tone}`}>{icon}</div></div><div className="stat-value">{value}</div><div className="stat-meta"><span className={up?'positive':'negative'}>{up?<ArrowUpRight size={14}/>:<ArrowDownRight size={14}/>} {change}</span><span>{note}</span></div></div>
 }
 function StudentTable({rows}:{rows:typeof students}) {
