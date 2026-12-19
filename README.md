@@ -2,27 +2,47 @@
 
 A Pakistan-first institute management SaaS for private schools, tuition centres and coaching academies.
 
-## Current status
-This repository starts the responsive React + TypeScript MVP. The current interface uses clearly labelled demo data; authentication, database persistence, billing and messaging integrations are not connected yet.
+## Current MVP
 
-## Stack
-- React + TypeScript + Vite
-- Tailwind CSS
-- Lucide React icons
-- Recharts
-- Zod (planned for form validation)
+- Responsive React + TypeScript dashboard.
+- Student directory with search and browser-local student creation.
+- Teacher-marked attendance register (Present, Absent, Late, Leave).
+- Prototype fee ledger with paid/unpaid toggles.
+- Dashboard metrics calculated from the demo workspace.
+- Mobile navigation and English/Urdu language-toggle foundation.
+- PWA manifest and GitHub Actions build workflow.
 
 ## Run locally
+
 ```bash
 npm install
 npm run dev
 ```
 
+Create a production build with:
+
+```bash
+npm run build
+```
+
+## Important: demo data only
+
+Student records, attendance marks and fee-status toggles are stored in the current browser's localStorage. They are not shared between devices, users or institutes and can be cleared by browser storage cleanup. The sample monthly fee is a flat Rs. 5,000 solely for demonstrating the UI. Do not enter real student, guardian, staff or financial information.
+
+## Planned backend phase
+
+Supabase PostgreSQL, Auth, Storage and Row Level Security are intentionally not connected yet. Before onboarding real institutes, implement and test:
+
+- Tenant membership and institute-scoped authorization.
+- RLS policies on every institute-owned table.
+- Role-based permissions for owners, admins and teachers.
+- Audit history for attendance and financial changes.
+- Server-side validation, backups and a verified recovery procedure.
+
 ## Product scope
-Institute onboarding, students, guardians, staff, classes/batches, attendance, fees, parent communication and dashboards. English/Urdu interface foundation and responsive PWA setup.
 
-## Planned backend
-Supabase PostgreSQL, Auth, Storage and Row Level Security will be introduced in a later phase. Every institute-owned record must be scoped by institute membership; never trust a client-provided institute ID.
+Institute onboarding, students and guardians, staff, classes/sections/batches, attendance, fee structures and vouchers, parent communication, reports, English/Urdu support and installable PWA experience. SMS/WhatsApp delivery will require a third-party provider and may incur additional charges.
 
-## Security note
-Do not enter real student, guardian, staff or financial information into this demo build. Production readiness requires authorization tests, RLS policies, backups and recovery verification.
+## Planned stack
+
+React, TypeScript, Vite, Tailwind CSS, Supabase (later), Zod and Recharts.
