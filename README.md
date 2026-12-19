@@ -7,6 +7,8 @@ A Pakistan-first institute management SaaS for private schools, tuition centres 
 - Responsive React + TypeScript dashboard.
 - Student directory with search and browser-local student creation.
 - Teacher-marked attendance register (Present, Absent, Late, Leave).
+- Staff directory with role, assigned group and contact fields (browser-local demo).
+- Learning group setup for classes, batches and courses with optional teacher and capacity.
 - Prototype fee ledger with paid/unpaid toggles.
 - Dashboard metrics calculated from the demo workspace.
 - Mobile navigation and English/Urdu language-toggle foundation.
