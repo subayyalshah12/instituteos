@@ -9,6 +9,9 @@ A Pakistan-first institute management SaaS for private schools, tuition centres 
 - Teacher-marked attendance register (Present, Absent, Late, Leave).
 - Staff directory with role, assigned group and contact fields (browser-local demo).
 - Learning group setup for classes, batches and courses with optional teacher and capacity.
+- Institute profile setup (name, type, campus, city and contact) stored locally.
+- Student admission can assign students to groups created in the learning-group module.
+- Role-based demo navigation for Owner, Administrator, Teacher and Accountant (UI preview only; not security enforcement).
 - Prototype fee ledger with paid/unpaid toggles.
 - Dashboard metrics calculated from the demo workspace.
 - Mobile navigation and English/Urdu language-toggle foundation.
